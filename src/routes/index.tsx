@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState, useRef, useCallback } from "react";
-import cuteCatImg from "@/assets/cute-cat.jpg";
+import cuteCatImg from "@/assets/gato.jpg.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -42,7 +42,7 @@ function Index() {
         {/* Cat Image */}
         <div className="relative">
           <img
-            src={cuteCatImg}
+            src={cuteCatImg.url}
             alt="Gatinho fofo"
             width={280}
             height={280}
