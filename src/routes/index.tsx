@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState, useRef, useCallback } from "react";
+import { useState, useRef, useCallback, useEffect } from "react";
 import cuteCatImg from "@/assets/gato.jpg.asset.json";
 
 export const Route = createFileRoute("/")({
@@ -17,19 +17,26 @@ export const Route = createFileRoute("/")({
 function Index() {
   const [noPosition, setNoPosition] = useState<{ top: number; left: number } | null>(null);
   const [saidYes, setSaidYes] = useState(false);
+  const [showFinalText, setShowFinalText] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
   const moveNoButton = useCallback(() => {
-    if (!containerRef.current) return;
-    const rect = containerRef.current.getBoundingClientRect();
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
     const btnW = 120;
     const btnH = 48;
-    const padding = 16;
-    const maxTop = rect.height - btnH - padding * 2;
-    const maxLeft = rect.width - btnW - padding * 2;
+    const padding = 20;
+    const maxTop = vh - btnH - padding * 2;
+    const maxLeft = vw - btnW - padding * 2;
     const newTop = padding + Math.random() * Math.max(0, maxTop);
     const newLeft = padding + Math.random() * Math.max(0, maxLeft);
     setNoPosition({ top: newTop, left: newLeft });
+  }, []);
+
+  const handleYes = useCallback(() => {
+    setSaidYes(true);
+    // Mostra texto final após 2.5 segundos
+    setTimeout(() => setShowFinalText(true), 2500);
   }, []);
 
   return (
@@ -61,49 +68,56 @@ function Index() {
               Você teria um date comigo?
             </h1>
 
-            {/* Yes button stays in flow */}
-            <button
-              onClick={() => setSaidYes(true)}
-              className="relative z-20 inline-flex items-center justify-center rounded-full bg-primary px-8 py-3 text-base font-semibold text-primary-foreground shadow-md transition-transform hover:scale-105 active:scale-95"
-            >
-              Sim!
-            </button>
+            {/* Buttons side by side */}
+            <div className="relative flex items-center justify-center gap-4">
+              <button
+                onClick={handleYes}
+                className="relative z-20 inline-flex items-center justify-center rounded-full bg-primary px-8 py-3 text-base font-semibold text-primary-foreground shadow-md transition-transform hover:scale-105 active:scale-95"
+              >
+                Sim!
+              </button>
+
+              <button
+                onMouseEnter={moveNoButton}
+                onClick={moveNoButton}
+                className="inline-flex items-center justify-center rounded-full bg-secondary px-8 py-3 text-base font-semibold text-secondary-foreground shadow-sm transition-all hover:bg-secondary/80"
+                style={
+                  noPosition
+                    ? {
+                        position: "fixed",
+                        top: noPosition.top,
+                        left: noPosition.left,
+                        zIndex: 30,
+                      }
+                    : {}
+                }
+              >
+                Não 😢
+              </button>
+            </div>
           </>
         ) : (
-          <div className="flex flex-col items-center gap-3 animate-fade-in">
-            <h1 className="text-3xl font-bold text-primary">Eu sabia! 💖</h1>
+          <div className="flex flex-col items-center gap-4 animate-fade-in">
+            <h1 className="text-3xl font-bold text-primary animate-pulse">Eu sabia! 💖</h1>
             <p className="text-lg text-muted-foreground">
               Vou preparar algo especial para nós!
             </p>
             <div className="text-5xl">🐱❤️👫</div>
+
+            {showFinalText && (
+              <div className="mt-4 animate-fade-in">
+                <p className="text-xl font-semibold text-primary">
+                  Você é a melhor parte do meu dia! 💕✨
+                </p>
+                <p className="mt-2 text-lg text-muted-foreground">
+                  Não vejo a hora de te ver! 😍
+                </p>
+                <div className="mt-4 text-6xl">🌹💋🥰</div>
+              </div>
+            )}
           </div>
         )}
       </div>
-
-      {/* No button - child of main container so it can roam freely */}
-      {!saidYes && (
-        <button
-          onMouseEnter={moveNoButton}
-          onClick={moveNoButton}
-          className="inline-flex items-center justify-center rounded-full bg-secondary px-8 py-3 text-base font-semibold text-secondary-foreground shadow-sm transition-all hover:bg-secondary/80"
-          style={
-            noPosition
-              ? {
-                  position: "absolute",
-                  top: noPosition.top,
-                  left: noPosition.left,
-                  zIndex: 30,
-                }
-              : {
-                  position: "absolute",
-                  bottom: "25%",
-                  zIndex: 30,
-                }
-          }
-        >
-          Não 😢
-        </button>
-      )}
 
       {/* Decorative hearts */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -114,6 +128,9 @@ function Index() {
         <HeartDecor top="50%" left="5%" size="lg" delay="1.5s" />
         <HeartDecor top="15%" left="50%" size="sm" delay="2.5s" />
         <HeartDecor top="85%" left="45%" size="sm" delay="3s" />
+        <HeartDecor top="5%" left="70%" size="lg" delay="1.2s" />
+        <HeartDecor top="60%" left="90%" size="sm" delay="0.8s" />
+        <HeartDecor top="40%" left="15%" size="md" delay="2.2s" />
       </div>
     </div>
   );
@@ -142,13 +159,21 @@ function HeartDecor({
 }
 
 function HeartRain() {
-  const hearts = Array.from({ length: 20 }, (_, i) => ({
-    id: i,
-    left: `${Math.random() * 100}%`,
-    delay: `${Math.random() * 3}s`,
-    duration: `${2 + Math.random() * 3}s`,
-    size: Math.random() > 0.5 ? "text-2xl" : "text-4xl",
-  }));
+  const [hearts, setHearts] = useState<
+    { id: number; left: string; delay: string; duration: string; size: string; emoji: string }[]
+  >([]);
+
+  useEffect(() => {
+    const newHearts = Array.from({ length: 50 }, (_, i) => ({
+      id: i,
+      left: `${Math.random() * 100}%`,
+      delay: `${Math.random() * 4}s`,
+      duration: `${2 + Math.random() * 4}s`,
+      size: Math.random() > 0.6 ? "text-2xl" : Math.random() > 0.3 ? "text-3xl" : "text-5xl",
+      emoji: ["💖", "💕", "💗", "💓", "💘", "❤️", "🩷"][Math.floor(Math.random() * 7)],
+    }));
+    setHearts(newHearts);
+  }, []);
 
   return (
     <div className="pointer-events-none fixed inset-0 z-50 overflow-hidden">
@@ -160,10 +185,10 @@ function HeartRain() {
             left: heart.left,
             animationDelay: heart.delay,
             animationDuration: heart.duration,
-            top: "-50px",
+            top: "-60px",
           }}
         >
-          {Math.random() > 0.5 ? "💖" : "💕"}
+          {heart.emoji}
         </span>
       ))}
     </div>
