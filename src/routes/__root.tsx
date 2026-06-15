@@ -77,14 +77,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
+      { title: "Oi (:" },
+      { name: "description", content: "Um convite especial" },
       { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { property: "og:title", content: "Oi (:" },
+      { property: "og:description", content: "Um convite especial" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "twitter:site", content: "@Lovable" },
+      { name: "twitter:title", content: "Oi (:" },
+      { name: "twitter:description", content: "Um convite especial" },
+      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/6cce01d5-8b54-4f38-a660-8595868b2659/id-preview-22b63f9e--f4c7cece-93cd-48e1-a1b3-7a24c0061c81.lovable.app-1781548713774.png" },
+      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/6cce01d5-8b54-4f38-a660-8595868b2659/id-preview-22b63f9e--f4c7cece-93cd-48e1-a1b3-7a24c0061c81.lovable.app-1781548713774.png" },
     ],
     links: [
       {
