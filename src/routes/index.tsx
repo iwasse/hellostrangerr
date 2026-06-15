@@ -21,12 +21,14 @@ function Index() {
 
   const moveNoButton = useCallback(() => {
     if (!containerRef.current) return;
-    const container = containerRef.current.getBoundingClientRect();
-    const padding = 80;
-    const maxTop = container.height - padding * 2;
-    const maxLeft = container.width - padding * 2;
-    const newTop = padding + Math.random() * maxTop;
-    const newLeft = padding + Math.random() * maxLeft;
+    const rect = containerRef.current.getBoundingClientRect();
+    const btnW = 120;
+    const btnH = 48;
+    const padding = 16;
+    const maxTop = rect.height - btnH - padding * 2;
+    const maxLeft = rect.width - btnW - padding * 2;
+    const newTop = padding + Math.random() * Math.max(0, maxTop);
+    const newLeft = padding + Math.random() * Math.max(0, maxLeft);
     setNoPosition({ top: newTop, left: newLeft });
   }, []);
 
@@ -59,33 +61,13 @@ function Index() {
               Você teria um date comigo?
             </h1>
 
-            {/* Buttons */}
-            <div className="relative flex items-center gap-4">
-              <button
-                onClick={() => setSaidYes(true)}
-                className="relative z-20 inline-flex items-center justify-center rounded-full bg-primary px-8 py-3 text-base font-semibold text-primary-foreground shadow-md transition-transform hover:scale-105 active:scale-95"
-              >
-                Sim!
-              </button>
-
-              <button
-                onMouseEnter={moveNoButton}
-                onClick={moveNoButton}
-                className="inline-flex items-center justify-center rounded-full bg-secondary px-8 py-3 text-base font-semibold text-secondary-foreground shadow-sm transition-all hover:bg-secondary/80"
-                style={
-                  noPosition
-                    ? {
-                        position: "absolute",
-                        top: noPosition.top,
-                        left: noPosition.left,
-                        zIndex: 30,
-                      }
-                    : {}
-                }
-              >
-                Não 😢
-              </button>
-            </div>
+            {/* Yes button stays in flow */}
+            <button
+              onClick={() => setSaidYes(true)}
+              className="relative z-20 inline-flex items-center justify-center rounded-full bg-primary px-8 py-3 text-base font-semibold text-primary-foreground shadow-md transition-transform hover:scale-105 active:scale-95"
+            >
+              Sim!
+            </button>
           </>
         ) : (
           <div className="flex flex-col items-center gap-3 animate-fade-in">
@@ -97,6 +79,31 @@ function Index() {
           </div>
         )}
       </div>
+
+      {/* No button - child of main container so it can roam freely */}
+      {!saidYes && (
+        <button
+          onMouseEnter={moveNoButton}
+          onClick={moveNoButton}
+          className="inline-flex items-center justify-center rounded-full bg-secondary px-8 py-3 text-base font-semibold text-secondary-foreground shadow-sm transition-all hover:bg-secondary/80"
+          style={
+            noPosition
+              ? {
+                  position: "absolute",
+                  top: noPosition.top,
+                  left: noPosition.left,
+                  zIndex: 30,
+                }
+              : {
+                  position: "absolute",
+                  bottom: "25%",
+                  zIndex: 30,
+                }
+          }
+        >
+          Não 😢
+        </button>
+      )}
 
       {/* Decorative hearts */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
