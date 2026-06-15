@@ -42,7 +42,7 @@ function Index() {
         {/* Cat Image */}
         <div className="relative">
           <img
-            src={cuteCatImg}
+            src={cuteCatImg.url}
             alt="Gatinho fofo"
             width={280}
             height={280}
