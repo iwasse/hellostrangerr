@@ -1,29 +1,164 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useState, useRef, useCallback } from "react";
+import cuteCatImg from "@/assets/cute-cat.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Your App" },
-      { name: "description", content: "Replace this with a one-sentence description of your app." },
-      { property: "og:title", content: "Your App" },
-      { property: "og:description", content: "Replace this with a one-sentence description of your app." },
+      { title: "Date comigo?" },
+      { name: "description", content: "Uma pergunta especial para uma pessoa especial" },
+      { property: "og:title", content: "Date comigo?" },
+      { property: "og:description", content: "Uma pergunta especial para uma pessoa especial" },
     ],
   }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
+  const [noPosition, setNoPosition] = useState<{ top: number; left: number } | null>(null);
+  const [saidYes, setSaidYes] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  const moveNoButton = useCallback(() => {
+    if (!containerRef.current) return;
+    const container = containerRef.current.getBoundingClientRect();
+    const padding = 80;
+    const maxTop = container.height - padding * 2;
+    const maxLeft = container.width - padding * 2;
+    const newTop = padding + Math.random() * maxTop;
+    const newLeft = padding + Math.random() * maxLeft;
+    setNoPosition({ top: newTop, left: newLeft });
+  }, []);
+
   return (
     <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
+      ref={containerRef}
+      className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-4"
+      style={{ backgroundColor: "oklch(0.97 0.012 25)" }}
     >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+      {saidYes && <HeartRain />}
+
+      <div className="z-10 flex flex-col items-center gap-6 text-center">
+        {/* Cat Image */}
+        <div className="relative">
+          <img
+            src={cuteCatImg}
+            alt="Gatinho fofo"
+            width={280}
+            height={280}
+            className="rounded-full border-4 border-primary/20 object-cover shadow-lg"
+            style={{ width: 280, height: 280 }}
+          />
+          <div className="absolute -bottom-2 -right-2 text-4xl animate-bounce">💕</div>
+        </div>
+
+        {/* Question */}
+        {!saidYes ? (
+          <>
+            <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+              Você teria um date comigo?
+            </h1>
+
+            {/* Buttons */}
+            <div className="relative flex items-center gap-4">
+              <button
+                onClick={() => setSaidYes(true)}
+                className="relative z-20 inline-flex items-center justify-center rounded-full bg-primary px-8 py-3 text-base font-semibold text-primary-foreground shadow-md transition-transform hover:scale-105 active:scale-95"
+              >
+                Sim!
+              </button>
+
+              <button
+                onMouseEnter={moveNoButton}
+                onClick={moveNoButton}
+                className="inline-flex items-center justify-center rounded-full bg-secondary px-8 py-3 text-base font-semibold text-secondary-foreground shadow-sm transition-all hover:bg-secondary/80"
+                style={
+                  noPosition
+                    ? {
+                        position: "absolute",
+                        top: noPosition.top,
+                        left: noPosition.left,
+                        zIndex: 30,
+                      }
+                    : {}
+                }
+              >
+                Não 😢
+              </button>
+            </div>
+          </>
+        ) : (
+          <div className="flex flex-col items-center gap-3 animate-fade-in">
+            <h1 className="text-3xl font-bold text-primary">Eu sabia! 💖</h1>
+            <p className="text-lg text-muted-foreground">
+              Vou preparar algo especial para nós!
+            </p>
+            <div className="text-5xl">🐱❤️👫</div>
+          </div>
+        )}
+      </div>
+
+      {/* Decorative hearts */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden">
+        <HeartDecor top="10%" left="10%" size="lg" delay="0s" />
+        <HeartDecor top="20%" left="85%" size="md" delay="1s" />
+        <HeartDecor top="70%" left="8%" size="sm" delay="2s" />
+        <HeartDecor top="80%" left="80%" size="md" delay="0.5s" />
+        <HeartDecor top="50%" left="5%" size="lg" delay="1.5s" />
+        <HeartDecor top="15%" left="50%" size="sm" delay="2.5s" />
+        <HeartDecor top="85%" left="45%" size="sm" delay="3s" />
+      </div>
+    </div>
+  );
+}
+
+function HeartDecor({
+  top,
+  left,
+  size,
+  delay,
+}: {
+  top: string;
+  left: string;
+  size: "sm" | "md" | "lg";
+  delay: string;
+}) {
+  const sizeMap = { sm: "text-lg", md: "text-2xl", lg: "text-4xl" };
+  return (
+    <span
+      className={`absolute ${sizeMap[size]} opacity-20 animate-pulse`}
+      style={{ top, left, animationDelay: delay }}
+    >
+      💕
+    </span>
+  );
+}
+
+function HeartRain() {
+  const hearts = Array.from({ length: 20 }, (_, i) => ({
+    id: i,
+    left: `${Math.random() * 100}%`,
+    delay: `${Math.random() * 3}s`,
+    duration: `${2 + Math.random() * 3}s`,
+    size: Math.random() > 0.5 ? "text-2xl" : "text-4xl",
+  }));
+
+  return (
+    <div className="pointer-events-none fixed inset-0 z-50 overflow-hidden">
+      {hearts.map((heart) => (
+        <span
+          key={heart.id}
+          className={`absolute ${heart.size} animate-fall`}
+          style={{
+            left: heart.left,
+            animationDelay: heart.delay,
+            animationDuration: heart.duration,
+            top: "-50px",
+          }}
+        >
+          {Math.random() > 0.5 ? "💖" : "💕"}
+        </span>
+      ))}
     </div>
   );
 }
