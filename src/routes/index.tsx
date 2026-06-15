@@ -128,11 +128,21 @@ function Index() {
                         left: noPosition.left,
                         zIndex: 30,
                       }
-                    : {}
+                    : undefined
                 }
+                aria-label="Não"
               >
                 Não 😢
               </button>
+              {noPosition && (
+                <button
+                  aria-hidden
+                  tabIndex={-1}
+                  className="pointer-events-none invisible inline-flex items-center justify-center rounded-full px-8 py-3 text-base font-semibold"
+                >
+                  Não 😢
+                </button>
+              )}
             </div>
           </>
         ) : (
