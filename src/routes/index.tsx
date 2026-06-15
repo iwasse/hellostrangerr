@@ -18,30 +18,68 @@ function Index() {
   const [noPosition, setNoPosition] = useState<{ top: number; left: number } | null>(null);
   const [saidYes, setSaidYes] = useState(false);
   const [showFinalText, setShowFinalText] = useState(false);
-  const containerRef = useRef<HTMLDivElement>(null);
+  const yesButtonRef = useRef<HTMLButtonElement>(null);
 
   const moveNoButton = useCallback(() => {
+    if (!yesButtonRef.current) return;
+
+    const yesRect = yesButtonRef.current.getBoundingClientRect();
     const vw = window.innerWidth;
     const vh = window.innerHeight;
     const btnW = 120;
     const btnH = 48;
     const padding = 20;
+    const safeGap = 24; // extra space between buttons
+
     const maxTop = vh - btnH - padding * 2;
     const maxLeft = vw - btnW - padding * 2;
-    const newTop = padding + Math.random() * Math.max(0, maxTop);
-    const newLeft = padding + Math.random() * Math.max(0, maxLeft);
-    setNoPosition({ top: newTop, left: newLeft });
+
+    // Try up to 20 times to find a non-overlapping position
+    for (let attempt = 0; attempt < 20; attempt++) {
+      const newTop = padding + Math.random() * Math.max(0, maxTop);
+      const newLeft = padding + Math.random() * Math.max(0, maxLeft);
+
+      const noRect = {
+        top: newTop,
+        left: newLeft,
+        right: newLeft + btnW,
+        bottom: newTop + btnH,
+      };
+
+      const yesSafe = {
+        top: yesRect.top - safeGap,
+        left: yesRect.left - safeGap,
+        right: yesRect.right + safeGap,
+        bottom: yesRect.bottom + safeGap,
+      };
+
+      const overlaps =
+        noRect.left < yesSafe.right &&
+        noRect.right > yesSafe.left &&
+        noRect.top < yesSafe.bottom &&
+        noRect.bottom > yesSafe.top;
+
+      if (!overlaps) {
+        setNoPosition({ top: newTop, left: newLeft });
+        return;
+      }
+    }
+
+    // Fallback: place it on the opposite side of the screen from "Sim"
+    const yesCenterX = yesRect.left + yesRect.width / 2;
+    const yesCenterY = yesRect.top + yesRect.height / 2;
+    const fallbackLeft = yesCenterX < vw / 2 ? vw - btnW - padding * 2 : padding;
+    const fallbackTop = yesCenterY < vh / 2 ? vh - btnH - padding * 2 : padding;
+    setNoPosition({ top: fallbackTop, left: fallbackLeft });
   }, []);
 
   const handleYes = useCallback(() => {
     setSaidYes(true);
-    // Mostra texto final após 2.5 segundos
     setTimeout(() => setShowFinalText(true), 2500);
   }, []);
 
   return (
     <div
-      ref={containerRef}
       className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-4"
       style={{ backgroundColor: "oklch(0.97 0.012 25)" }}
     >
@@ -71,6 +109,7 @@ function Index() {
             {/* Buttons side by side */}
             <div className="relative flex items-center justify-center gap-4">
               <button
+                ref={yesButtonRef}
                 onClick={handleYes}
                 className="relative z-20 inline-flex items-center justify-center rounded-full bg-primary px-8 py-3 text-base font-semibold text-primary-foreground shadow-md transition-transform hover:scale-105 active:scale-95"
               >
