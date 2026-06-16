@@ -1,6 +1,6 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, useRef, useCallback, useEffect } from "react";
-import cuteCatImg from "@/assets/gato.jpg.asset.json";
+import cuteCatImg from "@/assets/cute-cat.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -89,7 +89,7 @@ function Index() {
         {/* Cat Image */}
         <div className="relative">
           <img
-            src={cuteCatImg.url}
+            src={cuteCatImg}
             alt="Gatinho fofo"
             width={280}
             height={280}
@@ -154,14 +154,20 @@ function Index() {
             <div className="text-5xl">🐱❤️👫</div>
 
             {showFinalText && (
-              <div className="mt-4 animate-fade-in">
+              <div className="mt-4 animate-fade-in flex flex-col items-center">
                 <p className="text-xl font-semibold text-primary">
                   Você é a melhor parte do meu dia! 💕✨
                 </p>
                 <p className="mt-2 text-lg text-muted-foreground">
                   Não vejo a hora de te ver! 😍
                 </p>
-                <div className="mt-4 text-6xl">🌹💋🥰</div>
+                <div className="mt-4 mb-8 text-6xl">🌹💋🥰</div>
+                <Link
+                  to="/agendar"
+                  className="relative z-20 inline-flex items-center justify-center rounded-full bg-primary px-8 py-4 text-lg font-bold text-primary-foreground shadow-lg transition-transform hover:scale-105 active:scale-95 animate-bounce"
+                >
+                  Escolher o horário do nosso date 📅
+                </Link>
               </div>
             )}
           </div>
