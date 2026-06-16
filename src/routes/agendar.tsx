@@ -14,14 +14,14 @@ export const Route = createFileRoute("/agendar")({
 function Agendar() {
   // A URL do seu Calendly. Ex: "https://calendly.com/seu-usuario/nosso-date"
   // Substitua este link pelo link real do seu evento no Calendly
-  const calendlyUrl = "https://calendly.com/guilherme-iwasse/30min";
+  const calendlyUrl = "https://calendly.com/guilherme-iwasse/30min?hide_event_type_details=1&hide_gdpr_banner=1";
 
   return (
     <div
       className="relative flex min-h-screen flex-col items-center py-10 px-4"
       style={{ backgroundColor: "oklch(0.97 0.012 25)" }}
     >
-      <div className="z-10 w-full max-w-4xl flex flex-col items-center gap-6">
+      <div className="z-10 w-full max-w-lg flex flex-col items-center gap-6">
         <div className="w-full flex items-center justify-start">
           <Link
             to="/"
@@ -42,7 +42,7 @@ function Agendar() {
         </div>
 
         {/* Calendly Inline Widget */}
-        <div className="w-full h-[700px] rounded-xl overflow-hidden shadow-2xl border-4 border-primary/20 bg-background/50 backdrop-blur-sm relative">
+        <div className="w-full h-[550px] md:h-[650px] rounded-xl overflow-hidden shadow-2xl border-4 border-primary/20 bg-background/50 backdrop-blur-sm relative">
           <iframe
             src={calendlyUrl}
             width="100%"

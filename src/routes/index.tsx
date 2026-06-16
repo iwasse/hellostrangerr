@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, useRef, useCallback, useEffect } from "react";
 import cuteCatImg from "@/assets/cute-cat.jpg";
+import hmm from "@/assets/hmm.gif";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -75,7 +76,7 @@ function Index() {
 
   const handleYes = useCallback(() => {
     setSaidYes(true);
-    setTimeout(() => setShowFinalText(true), 2500);
+    setShowFinalText(true);
   }, []);
 
   return (
@@ -89,7 +90,7 @@ function Index() {
         {/* Cat Image */}
         <div className="relative">
           <img
-            src={cuteCatImg}
+            src={saidYes ? hmm : cuteCatImg}
             alt="Gatinho fofo"
             width={280}
             height={280}
@@ -103,7 +104,7 @@ function Index() {
         {!saidYes ? (
           <>
             <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-              Você teria um date comigo?
+              Você teria um encontro comigo?
             </h1>
 
             {/* Buttons side by side */}
@@ -113,7 +114,7 @@ function Index() {
                 onClick={handleYes}
                 className="relative z-20 inline-flex items-center justify-center rounded-full bg-primary px-8 py-3 text-base font-semibold text-primary-foreground shadow-md transition-transform hover:scale-105 active:scale-95"
               >
-                Sim!
+                Sim! 💖
               </button>
 
               <button
@@ -149,24 +150,17 @@ function Index() {
           <div className="flex flex-col items-center gap-4 animate-fade-in">
             <h1 className="text-3xl font-bold text-primary animate-pulse">Eu sabia! 💖</h1>
             <p className="text-lg text-muted-foreground">
-              Vou preparar algo especial para nós!
+              Aguarde o link para marcar o nosso encontro 🐱
             </p>
             <div className="text-5xl">🐱❤️👫</div>
 
             {showFinalText && (
               <div className="mt-4 animate-fade-in flex flex-col items-center">
-                <p className="text-xl font-semibold text-primary">
-                  Você é a melhor parte do meu dia! 💕✨
-                </p>
-                <p className="mt-2 text-lg text-muted-foreground">
-                  Não vejo a hora de te ver! 😍
-                </p>
-                <div className="mt-4 mb-8 text-6xl">🌹💋🥰</div>
                 <Link
                   to="/agendar"
                   className="relative z-20 inline-flex items-center justify-center rounded-full bg-primary px-8 py-4 text-lg font-bold text-primary-foreground shadow-lg transition-transform hover:scale-105 active:scale-95 animate-bounce"
                 >
-                  Escolher o horário do nosso date 📅
+                  Escolha o horário do nosso encontro 📅
                 </Link>
               </div>
             )}
