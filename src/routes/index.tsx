@@ -104,7 +104,7 @@ function Index() {
         {!saidYes ? (
           <>
             <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-              Você teria um encontro comigo?
+              Olá Ingrid, você teria um encontro comigo?
             </h1>
 
             {/* Buttons side by side */}
@@ -150,7 +150,7 @@ function Index() {
           <div className="flex flex-col items-center gap-4 animate-fade-in">
             <h1 className="text-3xl font-bold text-primary animate-pulse">Eu sabia! 💖</h1>
             <p className="text-lg text-muted-foreground">
-              Aguarde o link para marcar o nosso encontro 🐱
+              Clique no botão abaixo para marcar o nosso encontro 🐱
             </p>
             <div className="text-5xl">🐱❤️👫</div>
 
