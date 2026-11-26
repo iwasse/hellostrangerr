@@ -4,8 +4,8 @@ import { ArrowLeft } from "lucide-react";
 export const Route = createFileRoute("/agendar")({
   head: () => ({
     meta: [
-      { title: "Nosso Date - Agendar Horário" },
-      { name: "description", content: "Escolha o melhor horário para o nosso date!" },
+      { title: "Nossa Mentoria - Agendar Horário" },
+      { name: "description", content: "Escolha o melhor horário para a nossa mentoria!" },
     ],
   }),
   component: Agendar,
@@ -14,7 +14,7 @@ export const Route = createFileRoute("/agendar")({
 function Agendar() {
   // A URL do seu Calendly. Ex: "https://calendly.com/seu-usuario/nosso-date"
   // Substitua este link pelo link real do seu evento no Calendly
-  const calendlyUrl = "https://calendly.com/guilherme-iwasse/30min?hide_event_type_details=1&hide_gdpr_banner=1";
+  const calendlyUrl = "https://calendly.com/guilherme-iwasse/new-meeting?month=2026-11";
 
   return (
     <div

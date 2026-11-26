@@ -6,9 +6,9 @@ import hmm from "@/assets/hmm.gif";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Date comigo?" },
+      { title: "Vamos de mentoria?" },
       { name: "description", content: "Uma pergunta especial para uma pessoa especial" },
-      { property: "og:title", content: "Date comigo?" },
+      { property: "og:title", content: "Mentoria comigo?" },
       { property: "og:description", content: "Uma pergunta especial para uma pessoa especial" },
     ],
   }),
@@ -104,7 +104,7 @@ function Index() {
         {!saidYes ? (
           <>
             <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-              Olá Ingrid, você teria um encontro comigo?
+              Olá Camila, você faria uma mentoria comigo?
             </h1>
 
             {/* Buttons side by side */}
@@ -150,7 +150,7 @@ function Index() {
           <div className="flex flex-col items-center gap-4 animate-fade-in">
             <h1 className="text-3xl font-bold text-primary animate-pulse">Eu sabia! 💖</h1>
             <p className="text-lg text-muted-foreground">
-              Clique no botão abaixo para marcar o nosso encontro 🐱
+              Clique no botão abaixo para marcar a nossa mentoria 🐱
             </p>
             <div className="text-5xl">🐱❤️👫</div>
 
@@ -160,7 +160,7 @@ function Index() {
                   to="/agendar"
                   className="relative z-20 inline-flex items-center justify-center rounded-full bg-primary px-8 py-4 text-lg font-bold text-primary-foreground shadow-lg transition-transform hover:scale-105 active:scale-95 animate-bounce"
                 >
-                  Escolha o horário do nosso encontro 📅
+                  Escolha o horário da nossa mentoria 📅
                 </Link>
               </div>
             )}
